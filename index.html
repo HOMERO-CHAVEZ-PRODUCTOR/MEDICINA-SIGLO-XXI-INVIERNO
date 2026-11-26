@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRADUACIÓN | MEDICINA SIGLO XXI 2026</title>
+    
+    <!-- Tipografías: Cinzel & Cormorant Garamond para acentos editoriales + Plus Jakarta Sans para lectura limpia -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Paleta Medicina Siglo XXI: Papel Lino Marfil, Tinta Carbón, Cubierta Negro Mate y Sello Dorado */
+            --xxi-linen: #F5F2EB;          /* Fondo base marfil texturizado (sobre e interior) */
+            --xxi-linen-deep: #EAE5D9;     /* Tono secundario para contraste sutil de bloques */
+            --xxi-paper-white: #FAF8F3;    /* Superficie luminosa para tarjetas */
+            --xxi-noir: #1B1A18;           /* Tinta principal negro carbón (impresión interior) */
+            --xxi-noir-soft: #4A4742;      /* Tinta secundaria para textos descriptivos */
+            --xxi-cover-black: #161615;    /* Negro mate de la cubierta */
+            --xxi-uv-sheen: #282725;       /* Brillo satinado barniz a registro */
+            --xxi-gold: #C29B48;           /* Dorado metálico exclusivo del sello y acentos finos */
+            --xxi-gold-bright: #DFBE74;    /* Destello dorado */
+            --xxi-hairline: rgba(27, 26, 24, 0.16);
+            
+            --transition-editorial: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* --- ARQUITECTURA BASE --- */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--xxi-noir);
+            line-height: 1.8; 
+            overflow-x: hidden;
+            background-color: var(--xxi-linen);
+            /* Textura fina de papel lino */
+            background-image: 
+                repeating-linear-gradient(0deg, rgba(27, 26, 24, 0.022) 0px, rgba(27, 26, 24, 0.022) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(27, 26, 24, 0.022) 0px, rgba(27, 26, 24, 0.022) 1px, transparent 1px, transparent 3px);
+        }
+
+        /* --- TIPOGRAFÍA --- */
+        h1, h2, h3, .editorial-serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+        }
+
+        /* --- ANIMACIÓN ON-SCROLL --- */
+        .reveal-node { 
+            opacity: 0; 
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-node.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.22s; }
+        .delay-3 { transition-delay: 0.34s; }
+
+        /* --- PORTADA: MONOLITO NEGRO ENMARCADO EN SOBRE MARFIL --- */
+        header.envelope-stage {
+            min-height: 100vh;
+            padding: clamp(18px, 4vw, 42px);
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+        }
+
+        .noir-cover-monolith {
+            position: relative;
+            width: 100%;
+            max-width: 1120px;
+            background-color: var(--xxi-cover-black);
+            background-image: radial-gradient(circle at 70% 45%, rgba(46, 44, 41, 0.4) 0%, rgba(18, 18, 17, 0.98) 80%);
+            border-radius: 2px;
+            box-shadow: 0 28px 65px rgba(27, 26, 24, 0.28);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px clamp(24px, 6vw, 80px);
+        }
+
+        /* Barniz UV tono sobre tono: DICIEMBRE / 12 (izquierda) / 2026 */
+        .uv-cover-layer {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+            user-select: none;
+            z-index: 1;
+            padding: 2vh 2vw;
+        }
+
+        .uv-word {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            line-height: 0.82;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #1b1b1a 15%, #302e2b 48%, #181817 70%, #2b2927 95%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.9;
+            transition: transform 0.25s ease-out;
+        }
+
+        .uv-top-month {
+            font-size: clamp(3.4rem, 13.5vw, 10.5rem);
+            letter-spacing: 0.05em;
+            text-align: center;
+        }
+
+        .uv-mid-day {
+            font-size: clamp(8.5rem, 28vw, 20rem);
+            text-align: left;
+            padding-left: 6%;
+            margin: -2vh 0;
+        }
+
+        .uv-bottom-year {
+            font-size: clamp(5.2rem, 20vw, 14.5rem);
+            letter-spacing: 0.04em;
+            text-align: center;
+        }
+
+        /* Sello dorado alineado a la derecha */
+        .gold-foil-right-stamp {
+            position: relative;
+            z-index: 5;
+            align-self: flex-end;
+            text-align: right;
+            max-width: 520px;
+            padding: 20px 0;
+        }
+
+        .gold-foil-right-stamp h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.65rem, 4.2vw, 2.85rem);
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            line-height: 1.55;
+            background: linear-gradient(135deg, #A47E35 0%, var(--xxi-gold-bright) 50%, var(--xxi-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.75));
+        }
+
+        .gold-foil-right-stamp .cover-tag {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            letter-spacing: 0.42em;
+            color: var(--xxi-gold);
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .gold-foil-right-stamp .stamp-rule {
+            width: 70px;
+            height: 1px;
+            background: var(--xxi-gold);
+            margin: 24px 0 0 auto;
+            opacity: 0.75;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 90px 20px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        section {
+            margin-bottom: 120px;
+        }
+
+        /* --- PLIEGO PRINCIPAL: INSERTO MARFIL CON IMPRESIÓN EN TINTA NEGRA --- */
+        .linen-sheet-card {
+            position: relative;
+            background-color: var(--xxi-paper-white);
+            background-image: 
+                repeating-linear-gradient(0deg, rgba(27, 26, 24, 0.025) 0px, rgba(27, 26, 24, 0.025) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(27, 26, 24, 0.025) 0px, rgba(27, 26, 24, 0.025) 1px, transparent 1px, transparent 3px);
+            color: var(--xxi-noir);
+            padding: 75px 65px 75px 95px;
+            border-radius: 2px;
+            border: 1px solid rgba(27, 26, 24, 0.14);
+            box-shadow: 0 24px 60px rgba(27, 26, 24, 0.1);
+            overflow: hidden;
+        }
+
+        /* Detalle geométrico sutil que evoca la solapa izquierda del sobre */
+        .envelope-flap-accent {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 44px;
+            background: linear-gradient(180deg, var(--xxi-linen-deep) 0%, var(--xxi-linen) 50%, var(--xxi-linen-deep) 100%);
+            border-right: 1px solid rgba(27, 26, 24, 0.12);
+            clip-path: polygon(0 0, 100% 14%, 65% 50%, 100% 86%, 0 100%);
+            pointer-events: none;
+        }
+
+        .sheet-eyebrow {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            letter-spacing: 0.28em;
+            color: var(--xxi-noir);
+            text-transform: uppercase;
+            line-height: 1.55;
+            margin-bottom: 26px;
+        }
+
+        .sheet-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.18rem;
+            line-height: 1.7;
+            color: var(--xxi-noir);
+            max-width: 450px;
+            margin-bottom: 50px;
+            letter-spacing: 0.03em;
+        }
+
+        .sheet-quote cite {
+            display: block;
+            font-style: normal;
+            font-size: 0.92rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-top: 8px;
+            color: var(--xxi-noir-soft);
+        }
+
+        .sheet-right-column {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        /* Fecha escalonada en tinta negra: 12 / 12 / 26 */
+        .noir-staggered-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: clamp(3.3rem, 7vw, 4.6rem);
+            line-height: 0.92;
+            color: var(--xxi-noir);
+            margin-bottom: 34px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .noir-staggered-date span:nth-child(1) { margin-right: 72px; }
+        .noir-staggered-date span:nth-child(2) { margin-right: 36px; }
+        .noir-staggered-date span:nth-child(3) { margin-right: 0; }
+
+        .sheet-venue-info .hour-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: var(--xxi-noir);
+            margin-bottom: 16px;
+        }
+
+        .sheet-venue-info h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            color: var(--xxi-noir);
+            margin-bottom: 10px;
+        }
+
+        .sheet-venue-info p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            color: var(--xxi-noir-soft);
+            max-width: 340px;
+        }
+
+        .sheet-noir-rule {
+            width: 240px;
+            height: 1px;
+            background-color: var(--xxi-noir);
+            margin: 22px 0 14px auto;
+            opacity: 0.7;
+        }
+
+        .sheet-dresscode {
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            color: var(--xxi-noir);
+            margin-bottom: 28px;
+        }
+
+        .btn-noir-editorial {
+            display: inline-block;
+            padding: 13px 36px;
+            border: 1px solid var(--xxi-noir);
+            color: var(--xxi-noir);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            transition: var(--transition-editorial);
+            background: transparent;
+        }
+
+        .btn-noir-editorial:hover {
+            background: var(--xxi-noir);
+            color: var(--xxi-paper-white);
+        }
+
+        /* --- ENCABEZADOS DE SECCIÓN --- */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading .kicker {
+            display: block;
+            font-size: 0.72rem;
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            color: var(--xxi-gold);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .section-heading h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.45rem);
+            letter-spacing: 0.24em;
+            color: var(--xxi-noir);
+            text-transform: uppercase;
+        }
+
+        .section-heading .heading-line {
+            width: 48px;
+            height: 1px;
+            background: var(--xxi-gold);
+            margin: 18px auto 0;
+        }
+
+        /* --- ITINERARIO ARQUITECTÓNICO --- */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            border-top: 1px solid var(--xxi-noir);
+            border-left: 1px solid var(--xxi-hairline);
+            background: var(--xxi-paper-white);
+            box-shadow: 0 18px 45px rgba(27, 26, 24, 0.06);
+        }
+
+        .schedule-cell {
+            padding: 36px 24px;
+            border-right: 1px solid var(--xxi-hairline);
+            border-bottom: 1px solid var(--xxi-hairline);
+            text-align: center;
+            position: relative;
+            transition: var(--transition-editorial);
+        }
+
+        .schedule-cell:hover {
+            background-color: var(--xxi-linen);
+        }
+
+        .schedule-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--xxi-gold);
+            margin: 0 auto 18px;
+            transition: var(--transition-editorial);
+        }
+
+        .schedule-cell:hover .schedule-dot {
+            background-color: var(--xxi-noir);
+            transform: scale(1.35);
+        }
+
+        .schedule-cell h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--xxi-noir);
+            margin-bottom: 8px;
+        }
+
+        .schedule-cell span {
+            display: block;
+            font-size: 0.85rem;
+            letter-spacing: 0.16em;
+            color: var(--xxi-noir-soft);
+            font-weight: 400;
+        }
+
+        /* --- MENÚ EN CONTRASTE OSCURO --- */
+        .menu-noir-panel {
+            background-color: var(--xxi-cover-black);
+            color: var(--xxi-linen);
+            padding: 65px 45px;
+            border-radius: 2px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 22px 55px rgba(27, 26, 24, 0.22);
+            border: 1px solid rgba(194, 155, 72, 0.22);
+        }
+
+        .menu-noir-panel h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            letter-spacing: 0.25em;
+            color: var(--xxi-gold);
+            margin-bottom: 38px;
+            display: inline-block;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(194, 155, 72, 0.35);
+        }
+
+        .dish-row {
+            margin-bottom: 28px;
+        }
+
+        .dish-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .dish-row span {
+            display: block;
+            font-size: 0.72rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--xxi-gold);
+            margin-bottom: 6px;
+        }
+
+        .dish-row p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.28rem;
+            color: var(--xxi-paper-white);
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .menu-secondary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .menu-light-box {
+            background: var(--xxi-paper-white);
+            border: 1px solid var(--xxi-hairline);
+            padding: 45px 30px;
+            text-align: center;
+        }
+
+        .menu-light-box h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            letter-spacing: 0.2em;
+            color: var(--xxi-noir);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--xxi-gold);
+            display: inline-block;
+        }
+
+        .menu-light-box p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--xxi-noir-soft);
+            line-height: 1.65;
+        }
+
+        /* --- DETALLES NUMERADOS (01 - 06) --- */
+        .details-editorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .detail-item {
+            background: var(--xxi-paper-white);
+            border: 1px solid var(--xxi-hairline);
+            border-top: 2px solid var(--xxi-noir);
+            padding: 34px 28px;
+            transition: var(--transition-editorial);
+        }
+
+        .detail-item:hover {
+            transform: translateY(-4px);
+            border-top-color: var(--xxi-gold);
+            box-shadow: 0 16px 36px rgba(27, 26, 24, 0.08);
+        }
+
+        .detail-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--xxi-gold);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .detail-item h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            color: var(--xxi-noir);
+            margin-bottom: 12px;
+        }
+
+        .detail-item p {
+            font-size: 0.88rem;
+            font-weight: 300;
+            color: var(--xxi-noir-soft);
+            line-height: 1.7;
+        }
+
+        /* --- BOTÓN DE AUDIO --- */
+        #music-btn {
+            position: fixed; 
+            bottom: 28px; 
+            right: 28px; 
+            width: 54px; 
+            height: 54px;
+            border-radius: 50%; 
+            z-index: 5000; 
+            border: 1px solid var(--xxi-gold);
+            background: var(--xxi-cover-black); 
+            cursor: pointer;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.3rem;
+            transition: var(--transition-editorial); 
+            color: var(--xxi-gold);
+            box-shadow: 0 8px 24px rgba(27, 26, 24, 0.25);
+        }
+
+        #music-btn:hover { 
+            background: var(--xxi-gold);
+            color: var(--xxi-cover-black);
+            transform: scale(1.08);
+        }
+
+        /* --- FOOTER --- */
+        footer { 
+            padding: 75px 20px; 
+            text-align: center; 
+            background-color: var(--xxi-cover-black);
+            color: var(--xxi-linen);
+            border-top: 2px solid var(--xxi-gold);
+        }
+
+        footer h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            letter-spacing: 0.3em;
+            color: var(--xxi-gold);
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            letter-spacing: 0.38em;
+            font-size: 0.75rem;
+            opacity: 0.75;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            header.envelope-stage {
+                padding: 14px;
+            }
+            .gold-foil-right-stamp {
+                align-self: center;
+                text-align: center;
+            }
+            .gold-foil-right-stamp .stamp-rule {
+                margin: 22px auto 0;
+            }
+            .linen-sheet-card {
+                padding: 45px 26px 45px 38px;
+            }
+            .envelope-flap-accent {
+                width: 22px;
+            }
+            .noir-staggered-date span:nth-child(1) { margin-right: 45px; }
+            .noir-staggered-date span:nth-child(2) { margin-right: 22px; }
+            .sheet-noir-rule { width: 180px; }
+            section { margin-bottom: 90px; }
+            .menu-noir-panel { padding: 45px 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO -->
+    <audio id="gradAudio" loop preload="auto" playsinline>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-btn" onclick="gestionarMusica()" aria-label="Controlar música">🔇</button>
+
+    <!-- PORTADA: MONOLITO NEGRO MATE ENMARCADO EN SOBRE MARFIL -->
+    <header class="envelope-stage">
+        <div class="noir-cover-monolith">
+            <div class="uv-cover-layer" id="uvCoverLayer">
+                <span class="uv-word uv-top-month">DICIEMBRE</span>
+                <span class="uv-word uv-mid-day">12</span>
+                <span class="uv-word uv-bottom-year">2026</span>
+            </div>
+
+            <div class="gold-foil-right-stamp reveal-node">
+                <h1>MEDICINA<br>SIGLO XXI</h1>
+                <p class="cover-tag">INVIERNO 2026</p>
+                <div class="stamp-rule"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- APARTADO MISA (OCULTO HASTA CONFIRMACIÓN)
+            <section class="reveal-node">
+                <div class="linen-sheet-card" style="padding: 50px 40px; text-align: center; margin-bottom: 40px;">
+                    <div class="sheet-eyebrow" style="margin-bottom: 12px;">CEREMONIA RELIGIOSA · MISA</div>
+                    <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; margin-bottom: 24px;">
+                        Templo por confirmar · 12 de Diciembre
+                    </p>
+                    <a href="#" target="_blank" class="btn-noir-editorial">Ver Ubicación</a>
+                </div>
+            </section>
+            -->
+
+            <!-- TARJETA PRINCIPAL: PLIEGO INTERIOR MARFIL CON TINTA NEGRA -->
+            <section class="reveal-node">
+                <div class="linen-sheet-card">
+                    <div class="envelope-flap-accent"></div>
+
+                    <div class="sheet-eyebrow">
+                        CENA DE<br>GRADUACIÓN
+                    </div>
+
+                    <blockquote class="sheet-quote">
+                        “Tu vida es tu aventura. Y la aventura que tienes por delante es un viaje para cumplir tu propio propósito y potencial.”
+                        <cite>Kerry Washington</cite>
+                    </blockquote>
+
+                    <div class="sheet-right-column">
+                        <div class="noir-staggered-date">
+                            <span>12</span>
+                            <span>12</span>
+                            <span>26</span>
+                        </div>
+
+                        <div class="sheet-venue-info">
+                            <div class="hour-label">17:00 hrs.</div>
+                            <h2>Jardín San Hipólito</h2>
+                            <p>
+                                Emiliano Zapata,<br>
+                                Av. Hidalgo Pte. 40, 52740<br>
+                                Ocoyoacac, Méx.
+                            </p>
+                            <div class="sheet-noir-rule"></div>
+                            <div class="sheet-dresscode">ETIQUETA FORMAL</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Jardin+San+Hipolito+Av+Hidalgo+Pte+40+Ocoyoacac" target="_blank" class="btn-noir-editorial">Ver Ubicación</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ITINERARIO -->
+            <section class="reveal-node">
+                <div class="section-heading">
+                    <span class="kicker">Programa de la Velada</span>
+                    <h2>Itinerario</h2>
+                    <div class="heading-line"></div>
+                </div>
+
+                <div class="schedule-grid">
+                    <div class="schedule-cell reveal-node delay-1">
+                        <div class="schedule-dot"></div>
+                        <h3>Recepción</h3>
+                        <span>17:00 HRS</span>
+                    </div>
+                    <div class="schedule-cell reveal-node delay-2">
+                        <div class="schedule-dot"></div>
+                        <h3>Cena</h3>
+                        <span>18:00 HRS</span>
+                    </div>
+                    <div class="schedule-cell reveal-node delay-3">
+                        <div class="schedule-dot"></div>
+                        <h3>Brindis</h3>
+                        <span>19:10 HRS</span>
+                    </div>
+                    <div class="schedule-cell reveal-node delay-1">
+                        <div class="schedule-dot"></div>
+                        <h3>Baile</h3>
+                        <span>19:15 HRS</span>
+                    </div>
+                    <div class="schedule-cell reveal-node delay-2">
+                        <div class="schedule-dot"></div>
+                        <h3>Tornafiesta</h3>
+                        <span>22:00 HRS</span>
+                    </div>
+                    <div class="schedule-cell reveal-node delay-3">
+                        <div class="schedule-dot"></div>
+                        <h3>Fin</h3>
+                        <span>02:00 HRS</span>
+                    </div>
+                    <div class="schedule-cell reveal-node delay-1">
+                        <div class="schedule-dot"></div>
+                        <h3>Desalojo</h3>
+                        <span>02:00 – 03:00 HRS</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MENÚ OFICIAL MEDICINA SIGLO XXI -->
+            <section class="reveal-node">
+                <div class="section-heading">
+                    <span class="kicker">Experiencia Gastronómica</span>
+                    <h2>Menú</h2>
+                    <div class="heading-line"></div>
+                </div>
+
+                <div class="menu-noir-panel reveal-node delay-1">
+                    <h3>Menú Principal</h3>
+                    <div class="dish-row">
+                        <span>PRIMER TIEMPO</span>
+                        <p>Ensalada Santa Mónica</p>
+                    </div>
+                    <div class="dish-row">
+                        <span>SEGUNDO TIEMPO</span>
+                        <p>Crema poblana</p>
+                    </div>
+                    <div class="dish-row">
+                        <span>PLATO FUERTE</span>
+                        <p>Pollo a la saltimboca</p>
+                    </div>
+                    <div class="dish-row">
+                        <span>GUARNICIONES</span>
+                        <p>Atadito de verduras con tocino<br>Papa souffle</p>
+                    </div>
+                    <div class="dish-row">
+                        <span>POSTRE</span>
+                        <p>Pastel de vainilla con queso crema y coco relleno de zarzamora</p>
+                    </div>
+                </div>
+
+                <div class="menu-secondary-grid">
+                    <div class="menu-light-box reveal-node delay-2">
+                        <h4>Menú Vegetariano y Vegano</h4>
+                        <p>Lasagna vegetariana</p>
+                    </div>
+                    <div class="menu-light-box reveal-node delay-3">
+                        <h4>Menú Infantil</h4>
+                        <p>Espagueti jitomate y crema<br>Papas a la francesa<br>Tiritas de pollo empanizadas</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DETALLES / RECOMENDACIONES ESTÁNDAR -->
+            <section class="reveal-node">
+                <div class="section-heading">
+                    <span class="kicker">Información Importante</span>
+                    <h2>Detalles</h2>
+                    <div class="heading-line"></div>
+                </div>
+
+                <div class="details-editorial-grid">
+                    <div class="detail-item reveal-node delay-1">
+                        <span class="detail-num">01</span>
+                        <h4>CLIMA Y PROTECCIÓN</h4>
+                        <p>Le sugerimos encarecidamente tomar precauciones e ir abrigados ante el clima del lugar.</p>
+                    </div>
+                    <div class="detail-item reveal-node delay-2">
+                        <span class="detail-num">02</span>
+                        <h4>VALET PARKING</h4>
+                        <p>Servicio externo a HC, con costo adicional por auto.</p>
+                    </div>
+                    <div class="detail-item reveal-node delay-3">
+                        <span class="detail-num">03</span>
+                        <h4>MENÚS ESPECIALES</h4>
+                        <p>Si requiere menú vegano, vegetariano o por alergias, solicítelo directamente con el comité organizador en la selección de mesas.</p>
+                    </div>
+                    <div class="detail-item reveal-node delay-1">
+                        <span class="detail-num">04</span>
+                        <h4>ACCESO ÚNICO</h4>
+                        <p>Considere que el recinto cuenta con un solo acceso habilitado para la entrada.</p>
+                    </div>
+                    <div class="detail-item reveal-node delay-2">
+                        <span class="detail-num">05</span>
+                        <h4>ÁREAS DE FUMAR</h4>
+                        <p>Recordamos que el consumo de tabaco está restringido exclusivamente a las áreas exteriores.</p>
+                    </div>
+                    <div class="detail-item reveal-node delay-3">
+                        <span class="detail-num">06</span>
+                        <h4>KIT Y GUARDARROPA</h4>
+                        <p>No hay servicio de guardarropa. El kit de graduado será entregado en la entrada.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="reveal-node">
+        <h2>MEDICINA SIGLO XXI</h2>
+        <p>GRADUACIÓN INVIERNO 2026</p>
+    </footer>
+
+    <script>
+        /* --- ANIMACIÓN ON-SCROLL --- */
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.12
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-node').forEach(node => {
+                observer.observe(node);
+            });
+        });
+
+        /* --- EFECTO SUTIL DE LUZ SOBRE EL BARNIZ UV EN PORTADA --- */
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const uvLayer = document.getElementById('uvCoverLayer');
+            if (uvLayer && scrolled < window.innerHeight) {
+                uvLayer.style.transform = `translateY(${scrolled * 0.22}px)`;
+            }
+        });
+
+        /* --- CONTROL DE MÚSICA --- */
+        const audio = document.getElementById('gradAudio');
+        const btn = document.getElementById('music-btn');
+
+        function intentarReproducir() {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    btn.innerHTML = "🔊";
+                }).catch(() => {
+                    btn.innerHTML = "🔇";
+                });
+            }
+        }
+
+        function gestionarMusica() {
+            if (audio.paused) {
+                if (audio.readyState === 0) audio.load();
+                audio.play().then(() => {
+                    btn.innerHTML = "🔊";
+                }).catch(err => console.log("Error al reproducir:", err));
+            } else {
+                audio.pause();
+                btn.innerHTML = "🔇";
+            }
+        }
+
+        window.addEventListener('load', intentarReproducir);
+
+        ['click', 'touchstart', 'scroll'].forEach(evt => {
+            document.addEventListener(evt, intentarReproducir, { once: true });
+        });
+    </script>
+</body>
+</html>
